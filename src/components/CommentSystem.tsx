@@ -89,13 +89,13 @@ function CommentItem({
         )}
       </div>
       <div className="flex-1">
-        <div className="bg-gray-50 dark:bg-slate-800 rounded-lg p-4 border border-gray-100 dark:border-slate-700">
+        <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border border-slate-200 dark:border-slate-600">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <span className="font-semibold text-sm mr-2">
+              <span className="font-semibold text-sm mr-2 text-slate-900 dark:text-white">
                 {comment.authorName}
               </span>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-slate-600 dark:text-slate-400">
                 {new Date(comment.createdAt).toLocaleDateString()}
               </span>
             </div>
@@ -105,26 +105,26 @@ function CommentItem({
                   if (confirm('댓글을 삭제하시겠습니까?'))
                     await deleteComment(comment._id, postId)
                 }}
-                className="text-gray-400 hover:text-red-500"
+                className="text-slate-400 hover:text-red-500 dark:text-slate-500 dark:hover:text-red-400 transition"
               >
                 <FiTrash2 size={12} />
               </button>
             )}
           </div>
-          <p className="text-gray-800 dark:text-gray-200 text-sm whitespace-pre-wrap">
+          <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap">
             {comment.content}
           </p>
         </div>
         <div className="mt-1 ml-1">
           <button
             onClick={() => setIsReplying(!isReplying)}
-            className="text-xs text-blue-600 hover:underline flex items-center gap-1"
+            className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center gap-1"
           >
             <FiMessageSquare size={10} /> 답글 달기
           </button>
         </div>
         {isReplying && (
-          <div className="mt-3 ml-2 border-l-2 border-gray-200 pl-3">
+          <div className="mt-3 ml-2 border-l-2 border-slate-300 dark:border-slate-600 pl-3">
             <form action={handleReplySubmit} className="flex flex-col gap-2">
               <input type="hidden" name="postId" value={postId} />
               <input type="hidden" name="parentId" value={comment._id} />
@@ -134,17 +134,17 @@ function CommentItem({
                 maxLength={MAX_COMMENT_LENGTH}
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
-                className="text-sm p-2 rounded border bg-transparent w-full resize-none"
+                className="text-sm p-2 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 w-full resize-none focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500"
                 rows={2}
                 required
               />
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-slate-600 dark:text-slate-400">
                 {replyText.length} / {MAX_COMMENT_LENGTH}자
               </div>
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  className="text-xs bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700"
+                  className="text-xs bg-slate-900 text-white px-3 py-1 rounded hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 transition"
                 >
                   등록
                 </button>
@@ -154,7 +154,7 @@ function CommentItem({
                     setIsReplying(false)
                     setReplyText('')
                   }}
-                  className="text-xs bg-gray-300 text-gray-700 px-3 py-1 rounded hover:bg-gray-400"
+                  className="text-xs bg-slate-300 text-slate-700 px-3 py-1 rounded hover:bg-slate-400 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 transition"
                 >
                   취소
                 </button>
@@ -163,7 +163,7 @@ function CommentItem({
           </div>
         )}
         {comment.children && comment.children.length > 0 && (
-          <div className="mt-4 ml-4 pl-4 border-l-2 border-gray-100 dark:border-slate-800">
+          <div className="mt-4 ml-4 pl-4 border-l-2 border-slate-300 dark:border-slate-700">
             {comment.children.map((child) => (
               <CommentItem
                 key={child._id}
@@ -216,10 +216,12 @@ export default function CommentSystem({
   }
 
   return (
-    <div className="mt-16 pt-10 border-t border-gray-200 dark:border-slate-800">
-      <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+    <div className="mt-16 pt-10 border-t border-slate-200 dark:border-slate-700">
+      <h3 className="text-xl font-bold mb-6 text-slate-900 dark:text-white flex items-center gap-2">
         <FiMessageSquare /> 댓글{' '}
-        <span className="text-blue-600">{comments.length}</span>
+        <span className="text-slate-600 dark:text-slate-400">
+          {comments.length}
+        </span>
       </h3>
       <div className="mb-10 flex gap-3">
         <div className="flex-1">
@@ -235,21 +237,21 @@ export default function CommentSystem({
                 maxLength={MAX_COMMENT_LENGTH}
                 value={mainCommentText}
                 onChange={(e) => setMainCommentText(e.target.value)}
-                className="w-full p-3 rounded-lg border bg-gray-50 dark:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+                className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500 outline-none resize-none"
                 rows={3}
                 required
               />
               <div className="flex justify-between items-center">
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-slate-600 dark:text-slate-400">
                   {mainCommentText.length} / {MAX_COMMENT_LENGTH}자
                 </div>
-                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+                <button className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 transition">
                   댓글 등록
                 </button>
               </div>
             </form>
           ) : (
-            <div className="p-4 bg-gray-100 dark:bg-slate-900 rounded-lg text-center text-sm text-gray-500">
+            <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg text-center text-sm text-slate-600 dark:text-slate-400">
               댓글을 작성하려면 로그인이 필요합니다.
             </div>
           )}
@@ -265,7 +267,7 @@ export default function CommentSystem({
           />
         ))}
         {comments.length === 0 && (
-          <p className="text-center text-gray-500 py-4">
+          <p className="text-center text-slate-600 dark:text-slate-400 py-4">
             첫 번째 댓글을 남겨보세요!
           </p>
         )}

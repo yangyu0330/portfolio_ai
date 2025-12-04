@@ -13,7 +13,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="self-end flex items-center gap-2 bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 transition font-medium disabled:bg-gray-400"
+      className="self-end flex items-center gap-2 bg-slate-900 text-white px-6 py-2.5 rounded-lg hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 transition font-medium disabled:bg-slate-400 dark:disabled:bg-slate-600"
     >
       <FiSend /> {pending ? '등록 중...' : '등록하기'}
     </button>
@@ -89,14 +89,16 @@ export default function GuestbookForm({
           maxLength={MAX_MESSAGE_LENGTH}
           onChange={handleTextareaChange}
           required
-          className="w-full p-4 rounded-lg bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none resize-none h-32"
+          className="w-full p-4 rounded-lg bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500 outline-none resize-none h-32"
         />
-        <div className="mt-2 flex justify-between items-center text-xs text-gray-500">
+        <div className="mt-2 flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
           <span>
             {charCount} / {MAX_MESSAGE_LENGTH}자
           </span>
           {charCount > 450 && (
-            <span className="text-orange-500">문자 수가 거의 다 찼습니다.</span>
+            <span className="text-orange-500 font-medium">
+              문자 수가 거의 다 찼습니다.
+            </span>
           )}
         </div>
       </div>

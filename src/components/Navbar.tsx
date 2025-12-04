@@ -1,50 +1,69 @@
-import Link from 'next/link';
-import { auth, signIn, signOut } from '@/auth';
-import { FiLogIn, FiLogOut } from 'react-icons/fi';
+import Link from 'next/link'
+import { auth, signIn, signOut } from '@/auth'
+import { FiLogIn, FiLogOut, FiMenu, FiX } from 'react-icons/fi'
 
 export default async function Navbar() {
-  const session = await auth();
+  const session = await auth()
 
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b z-50 dark:bg-slate-900/80 dark:border-slate-800">
+    <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100/50 z-50 dark:bg-slate-950/95 dark:border-slate-800/50 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <Link href="/" className="text-xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 text-transparent bg-clip-text">
-            Yang's Portfolio
+          <Link
+            href="/"
+            className="text-lg font-bold tracking-tight hover:opacity-80 transition"
+          >
+            <span className="bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-gray-200 dark:to-white text-transparent bg-clip-text">
+              YangYuSang
+            </span>
           </Link>
 
-          <div className="hidden md:flex space-x-8">
-            <Link href="/" className="hover:text-blue-500 transition">Home</Link>
-            <Link href="/about" className="hover:text-blue-500 transition">About</Link>
-            <Link href="/blog" className="hover:text-blue-500 transition">Blog</Link>
-            <Link href="/projects" className="hover:text-blue-500 transition">Projects</Link>
-            <Link href="/guestbook" className="hover:text-blue-500 transition">AI Guestbook</Link>
+          <div className="hidden md:flex space-x-1">
+            {[
+              { href: '/', label: 'Home' },
+              { href: '/about', label: 'About' },
+              { href: '/blog', label: 'Blog' },
+              { href: '/projects', label: 'Projects' },
+              { href: '/guestbook', label: 'Guestbook' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 rounded-md transition-colors duration-200"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {session ? (
-              <div className="flex items-center gap-4">
-                <img 
-                  src={session.user?.image || ''} 
-                  alt="Profile" 
-                  className="w-8 h-8 rounded-full border"
+              <div className="flex items-center gap-3">
+                <img
+                  src={session.user?.image || ''}
+                  alt="Profile"
+                  className="w-8 h-8 rounded-full border border-gray-200 dark:border-slate-700 hover:opacity-80 transition"
                 />
-                <form action={async () => {
-                  'use server';
-                  await signOut();
-                }}>
-                  <button className="flex items-center gap-2 text-sm text-red-500 hover:text-red-600">
-                    <FiLogOut /> 로그아웃
+                <form
+                  action={async () => {
+                    'use server'
+                    await signOut()
+                  }}
+                >
+                  <button className="hidden sm:flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+                    <FiLogOut size={16} /> 로그아웃
                   </button>
                 </form>
               </div>
             ) : (
-              <form action={async () => {
-                'use server';
-                await signIn();
-              }}>
-                <button className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-                  <FiLogIn /> 로그인
+              <form
+                action={async () => {
+                  'use server'
+                  await signIn()
+                }}
+              >
+                <button className="flex items-center gap-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 dark:hover:opacity-80 transition-opacity">
+                  <FiLogIn size={16} /> 로그인
                 </button>
               </form>
             )}
@@ -52,5 +71,5 @@ export default async function Navbar() {
         </div>
       </div>
     </nav>
-  );
+  )
 }
