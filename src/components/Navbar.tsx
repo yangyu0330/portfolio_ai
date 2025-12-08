@@ -25,6 +25,7 @@ export default async function Navbar() {
               { href: '/blog', label: 'Blog' },
               { href: '/projects', label: 'Projects' },
               { href: '/guestbook', label: 'Guestbook' },
+              { href: '/team', label: 'Team' },
             ].map((item) => (
               <Link
                 key={item.href}
